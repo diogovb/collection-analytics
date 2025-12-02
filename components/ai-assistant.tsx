@@ -18,8 +18,8 @@ import { cn } from '@/lib/utils'
 interface AIAssistantProps {
   isOpen: boolean
   onClose: () => void
-  onApply: (config: AIWidgetConfig | AIAdvancedConfig) => void
-  onEdit: (config: AIWidgetConfig | AIAdvancedConfig) => void
+  onApply: (config: AIAdvancedConfig) => void
+  onEdit: (config: AIAdvancedConfig) => void
   brandName?: string  // Nome da marca para SQL livre
 }
 
