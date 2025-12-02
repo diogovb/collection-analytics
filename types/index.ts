@@ -58,7 +58,7 @@ export interface RelationalAnalysisResult {
 export interface DynamicColumnDef {
     key: string
     label: string
-    type: 'text' | 'number' | 'date' | 'image'
+    type: 'text' | 'number' | 'date' | 'image' | 'product_thumbs'
 }
 
 // Resultado de análise SQL livre

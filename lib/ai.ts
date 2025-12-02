@@ -872,7 +872,7 @@ export interface SQLAnalysisResult {
   columns: Array<{
     key: string
     label: string
-    type: 'text' | 'number' | 'date' | 'image'
+    type: 'text' | 'number' | 'date' | 'image' | 'product_thumbs'
   }>
   visualization: 'dynamic_table' | 'bar' | 'line' | 'pie' | 'kpi'
   title: string
