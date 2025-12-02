@@ -1,0 +1,1 @@
+Faça uma verificação completa do que foi implementado e procure por problemas, bugs e oportunidades de melhorias. Depois crie um plano de implementação.

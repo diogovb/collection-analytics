@@ -1,0 +1,137 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "nome": "São Paulo", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-46.6339, -23.5505] } },
+    { "type": "Feature", "properties": { "nome": "Campinas", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-47.0608, -22.9099] } },
+    { "type": "Feature", "properties": { "nome": "Santos", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-46.3331, -23.9608] } },
+    { "type": "Feature", "properties": { "nome": "Guarulhos", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-46.5333, -23.4628] } },
+    { "type": "Feature", "properties": { "nome": "Ribeirão Preto", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-47.8125, -21.1775] } },
+    { "type": "Feature", "properties": { "nome": "Sorocaba", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-47.4583, -23.5015] } },
+    { "type": "Feature", "properties": { "nome": "São José dos Campos", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-45.8869, -23.1896] } },
+    { "type": "Feature", "properties": { "nome": "Osasco", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-46.7917, -23.5325] } },
+    { "type": "Feature", "properties": { "nome": "Santo André", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-46.5322, -23.6639] } },
+    { "type": "Feature", "properties": { "nome": "Piracicaba", "estado": "SP" }, "geometry": { "type": "Point", "coordinates": [-47.6492, -22.7256] } },
+    
+    { "type": "Feature", "properties": { "nome": "Rio de Janeiro", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-43.1729, -22.9068] } },
+    { "type": "Feature", "properties": { "nome": "Niterói", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-43.1033, -22.8833] } },
+    { "type": "Feature", "properties": { "nome": "Duque de Caxias", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-43.3115, -22.7858] } },
+    { "type": "Feature", "properties": { "nome": "Nova Iguaçu", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-43.4511, -22.7556] } },
+    { "type": "Feature", "properties": { "nome": "Petrópolis", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-43.1822, -22.5117] } },
+    { "type": "Feature", "properties": { "nome": "Campos dos Goytacazes", "estado": "RJ" }, "geometry": { "type": "Point", "coordinates": [-41.3244, -21.7545] } },
+    
+    { "type": "Feature", "properties": { "nome": "Belo Horizonte", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-43.9378, -19.9167] } },
+    { "type": "Feature", "properties": { "nome": "Uberlândia", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-48.2767, -18.9186] } },
+    { "type": "Feature", "properties": { "nome": "Contagem", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-44.0539, -19.9319] } },
+    { "type": "Feature", "properties": { "nome": "Juiz de Fora", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-43.3506, -21.7642] } },
+    { "type": "Feature", "properties": { "nome": "Betim", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-44.1983, -19.9681] } },
+    { "type": "Feature", "properties": { "nome": "Montes Claros", "estado": "MG" }, "geometry": { "type": "Point", "coordinates": [-43.8619, -16.7350] } },
+    
+    { "type": "Feature", "properties": { "nome": "Vitória", "estado": "ES" }, "geometry": { "type": "Point", "coordinates": [-40.3378, -20.3155] } },
+    { "type": "Feature", "properties": { "nome": "Vila Velha", "estado": "ES" }, "geometry": { "type": "Point", "coordinates": [-40.2922, -20.3297] } },
+    { "type": "Feature", "properties": { "nome": "Serra", "estado": "ES" }, "geometry": { "type": "Point", "coordinates": [-40.3081, -20.1286] } },
+    { "type": "Feature", "properties": { "nome": "Cariacica", "estado": "ES" }, "geometry": { "type": "Point", "coordinates": [-40.4200, -20.2639] } },
+    
+    { "type": "Feature", "properties": { "nome": "Curitiba", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-49.2653, -25.4284] } },
+    { "type": "Feature", "properties": { "nome": "Londrina", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-51.1628, -23.3045] } },
+    { "type": "Feature", "properties": { "nome": "Maringá", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-51.9386, -23.4205] } },
+    { "type": "Feature", "properties": { "nome": "Ponta Grossa", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-50.1619, -25.0945] } },
+    { "type": "Feature", "properties": { "nome": "Cascavel", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-53.4550, -24.9578] } },
+    { "type": "Feature", "properties": { "nome": "Foz do Iguaçu", "estado": "PR" }, "geometry": { "type": "Point", "coordinates": [-54.5854, -25.5478] } },
+    
+    { "type": "Feature", "properties": { "nome": "Porto Alegre", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-51.2177, -30.0346] } },
+    { "type": "Feature", "properties": { "nome": "Caxias do Sul", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-51.1789, -29.1634] } },
+    { "type": "Feature", "properties": { "nome": "Pelotas", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-52.3422, -31.7654] } },
+    { "type": "Feature", "properties": { "nome": "Canoas", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-51.1839, -29.9178] } },
+    { "type": "Feature", "properties": { "nome": "Santa Maria", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-53.8008, -29.6842] } },
+    { "type": "Feature", "properties": { "nome": "Gravataí", "estado": "RS" }, "geometry": { "type": "Point", "coordinates": [-50.9917, -29.9425] } },
+    
+    { "type": "Feature", "properties": { "nome": "Florianópolis", "estado": "SC" }, "geometry": { "type": "Point", "coordinates": [-48.5482, -27.5954] } },
+    { "type": "Feature", "properties": { "nome": "Joinville", "estado": "SC" }, "geometry": { "type": "Point", "coordinates": [-48.8456, -26.3045] } },
+    { "type": "Feature", "properties": { "nome": "Blumenau", "estado": "SC" }, "geometry": { "type": "Point", "coordinates": [-49.0661, -26.9194] } },
+    { "type": "Feature", "properties": { "nome": "Itajaí", "estado": "SC" }, "geometry": { "type": "Point", "coordinates": [-48.6617, -26.9078] } },
+    { "type": "Feature", "properties": { "nome": "Chapecó", "estado": "SC" }, "geometry": { "type": "Point", "coordinates": [-52.6186, -27.0963] } },
+    
+    { "type": "Feature", "properties": { "nome": "Salvador", "estado": "BA" }, "geometry": { "type": "Point", "coordinates": [-38.5108, -12.9714] } },
+    { "type": "Feature", "properties": { "nome": "Feira de Santana", "estado": "BA" }, "geometry": { "type": "Point", "coordinates": [-38.9669, -12.2669] } },
+    { "type": "Feature", "properties": { "nome": "Vitória da Conquista", "estado": "BA" }, "geometry": { "type": "Point", "coordinates": [-40.8394, -14.8619] } },
+    { "type": "Feature", "properties": { "nome": "Camaçari", "estado": "BA" }, "geometry": { "type": "Point", "coordinates": [-38.3244, -12.6986] } },
+    { "type": "Feature", "properties": { "nome": "Ilhéus", "estado": "BA" }, "geometry": { "type": "Point", "coordinates": [-39.0494, -14.7881] } },
+    
+    { "type": "Feature", "properties": { "nome": "Recife", "estado": "PE" }, "geometry": { "type": "Point", "coordinates": [-34.8811, -8.0476] } },
+    { "type": "Feature", "properties": { "nome": "Jaboatão dos Guararapes", "estado": "PE" }, "geometry": { "type": "Point", "coordinates": [-35.0144, -8.1128] } },
+    { "type": "Feature", "properties": { "nome": "Olinda", "estado": "PE" }, "geometry": { "type": "Point", "coordinates": [-34.8553, -8.0089] } },
+    { "type": "Feature", "properties": { "nome": "Caruaru", "estado": "PE" }, "geometry": { "type": "Point", "coordinates": [-35.9761, -8.2844] } },
+    { "type": "Feature", "properties": { "nome": "Petrolina", "estado": "PE" }, "geometry": { "type": "Point", "coordinates": [-40.5008, -9.3986] } },
+    
+    { "type": "Feature", "properties": { "nome": "Fortaleza", "estado": "CE" }, "geometry": { "type": "Point", "coordinates": [-38.5267, -3.7172] } },
+    { "type": "Feature", "properties": { "nome": "Caucaia", "estado": "CE" }, "geometry": { "type": "Point", "coordinates": [-38.6531, -3.7361] } },
+    { "type": "Feature", "properties": { "nome": "Juazeiro do Norte", "estado": "CE" }, "geometry": { "type": "Point", "coordinates": [-39.3153, -7.2139] } },
+    { "type": "Feature", "properties": { "nome": "Maracanaú", "estado": "CE" }, "geometry": { "type": "Point", "coordinates": [-38.6256, -3.8761] } },
+    { "type": "Feature", "properties": { "nome": "Sobral", "estado": "CE" }, "geometry": { "type": "Point", "coordinates": [-40.3486, -3.6889] } },
+    
+    { "type": "Feature", "properties": { "nome": "Natal", "estado": "RN" }, "geometry": { "type": "Point", "coordinates": [-35.2094, -5.7945] } },
+    { "type": "Feature", "properties": { "nome": "Mossoró", "estado": "RN" }, "geometry": { "type": "Point", "coordinates": [-37.3442, -5.1878] } },
+    { "type": "Feature", "properties": { "nome": "Parnamirim", "estado": "RN" }, "geometry": { "type": "Point", "coordinates": [-35.2628, -5.9156] } },
+    
+    { "type": "Feature", "properties": { "nome": "João Pessoa", "estado": "PB" }, "geometry": { "type": "Point", "coordinates": [-34.8631, -7.1195] } },
+    { "type": "Feature", "properties": { "nome": "Campina Grande", "estado": "PB" }, "geometry": { "type": "Point", "coordinates": [-35.8811, -7.2306] } },
+    { "type": "Feature", "properties": { "nome": "Santa Rita", "estado": "PB" }, "geometry": { "type": "Point", "coordinates": [-34.9789, -7.1136] } },
+    
+    { "type": "Feature", "properties": { "nome": "Maceió", "estado": "AL" }, "geometry": { "type": "Point", "coordinates": [-35.7353, -9.6498] } },
+    { "type": "Feature", "properties": { "nome": "Arapiraca", "estado": "AL" }, "geometry": { "type": "Point", "coordinates": [-36.6611, -9.7525] } },
+    
+    { "type": "Feature", "properties": { "nome": "Aracaju", "estado": "SE" }, "geometry": { "type": "Point", "coordinates": [-37.0731, -10.9472] } },
+    { "type": "Feature", "properties": { "nome": "Nossa Senhora do Socorro", "estado": "SE" }, "geometry": { "type": "Point", "coordinates": [-37.1264, -10.8550] } },
+    
+    { "type": "Feature", "properties": { "nome": "Teresina", "estado": "PI" }, "geometry": { "type": "Point", "coordinates": [-42.8019, -5.0892] } },
+    { "type": "Feature", "properties": { "nome": "Parnaíba", "estado": "PI" }, "geometry": { "type": "Point", "coordinates": [-41.7767, -2.9050] } },
+    
+    { "type": "Feature", "properties": { "nome": "São Luís", "estado": "MA" }, "geometry": { "type": "Point", "coordinates": [-44.3028, -2.5297] } },
+    { "type": "Feature", "properties": { "nome": "Imperatriz", "estado": "MA" }, "geometry": { "type": "Point", "coordinates": [-47.4917, -5.5186] } },
+    { "type": "Feature", "properties": { "nome": "Caxias", "estado": "MA" }, "geometry": { "type": "Point", "coordinates": [-43.3617, -4.8589] } },
+    
+    { "type": "Feature", "properties": { "nome": "Belém", "estado": "PA" }, "geometry": { "type": "Point", "coordinates": [-48.5044, -1.4558] } },
+    { "type": "Feature", "properties": { "nome": "Ananindeua", "estado": "PA" }, "geometry": { "type": "Point", "coordinates": [-48.3722, -1.3653] } },
+    { "type": "Feature", "properties": { "nome": "Santarém", "estado": "PA" }, "geometry": { "type": "Point", "coordinates": [-54.7089, -2.4433] } },
+    { "type": "Feature", "properties": { "nome": "Marabá", "estado": "PA" }, "geometry": { "type": "Point", "coordinates": [-49.1178, -5.3686] } },
+    
+    { "type": "Feature", "properties": { "nome": "Manaus", "estado": "AM" }, "geometry": { "type": "Point", "coordinates": [-60.0250, -3.1190] } },
+    { "type": "Feature", "properties": { "nome": "Parintins", "estado": "AM" }, "geometry": { "type": "Point", "coordinates": [-56.7356, -2.6278] } },
+    
+    { "type": "Feature", "properties": { "nome": "Macapá", "estado": "AP" }, "geometry": { "type": "Point", "coordinates": [-51.0669, 0.0356] } },
+    { "type": "Feature", "properties": { "nome": "Santana", "estado": "AP" }, "geometry": { "type": "Point", "coordinates": [-51.1725, -0.0583] } },
+    
+    { "type": "Feature", "properties": { "nome": "Boa Vista", "estado": "RR" }, "geometry": { "type": "Point", "coordinates": [-60.6753, 2.8235] } },
+    
+    { "type": "Feature", "properties": { "nome": "Rio Branco", "estado": "AC" }, "geometry": { "type": "Point", "coordinates": [-67.8076, -9.9747] } },
+    { "type": "Feature", "properties": { "nome": "Cruzeiro do Sul", "estado": "AC" }, "geometry": { "type": "Point", "coordinates": [-72.6756, -7.6306] } },
+    
+    { "type": "Feature", "properties": { "nome": "Porto Velho", "estado": "RO" }, "geometry": { "type": "Point", "coordinates": [-63.9004, -8.7612] } },
+    { "type": "Feature", "properties": { "nome": "Ji-Paraná", "estado": "RO" }, "geometry": { "type": "Point", "coordinates": [-61.9517, -10.8853] } },
+    
+    { "type": "Feature", "properties": { "nome": "Cuiabá", "estado": "MT" }, "geometry": { "type": "Point", "coordinates": [-56.0974, -15.6014] } },
+    { "type": "Feature", "properties": { "nome": "Várzea Grande", "estado": "MT" }, "geometry": { "type": "Point", "coordinates": [-56.1322, -15.6469] } },
+    { "type": "Feature", "properties": { "nome": "Rondonópolis", "estado": "MT" }, "geometry": { "type": "Point", "coordinates": [-54.6356, -16.4673] } },
+    { "type": "Feature", "properties": { "nome": "Sinop", "estado": "MT" }, "geometry": { "type": "Point", "coordinates": [-55.5033, -11.8642] } },
+    
+    { "type": "Feature", "properties": { "nome": "Campo Grande", "estado": "MS" }, "geometry": { "type": "Point", "coordinates": [-54.6156, -20.4697] } },
+    { "type": "Feature", "properties": { "nome": "Dourados", "estado": "MS" }, "geometry": { "type": "Point", "coordinates": [-54.8056, -22.2231] } },
+    { "type": "Feature", "properties": { "nome": "Três Lagoas", "estado": "MS" }, "geometry": { "type": "Point", "coordinates": [-51.6786, -20.7511] } },
+    
+    { "type": "Feature", "properties": { "nome": "Goiânia", "estado": "GO" }, "geometry": { "type": "Point", "coordinates": [-49.2539, -16.6869] } },
+    { "type": "Feature", "properties": { "nome": "Aparecida de Goiânia", "estado": "GO" }, "geometry": { "type": "Point", "coordinates": [-49.2469, -16.8197] } },
+    { "type": "Feature", "properties": { "nome": "Anápolis", "estado": "GO" }, "geometry": { "type": "Point", "coordinates": [-48.9528, -16.3281] } },
+    { "type": "Feature", "properties": { "nome": "Rio Verde", "estado": "GO" }, "geometry": { "type": "Point", "coordinates": [-50.9281, -17.7925] } },
+    
+    { "type": "Feature", "properties": { "nome": "Brasília", "estado": "DF" }, "geometry": { "type": "Point", "coordinates": [-47.8825, -15.7942] } },
+    
+    { "type": "Feature", "properties": { "nome": "Palmas", "estado": "TO" }, "geometry": { "type": "Point", "coordinates": [-48.3558, -10.2491] } },
+    { "type": "Feature", "properties": { "nome": "Araguaína", "estado": "TO" }, "geometry": { "type": "Point", "coordinates": [-48.2072, -7.1908] } }
+  ]
+}
+
+
+
+
+
+
