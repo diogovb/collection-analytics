@@ -1105,7 +1105,10 @@ export async function fetchDrilldownData(
 
   const builder = createFilterBuilder(brandName, { dateRange: config.dateRange, filters: config.filters })
 
-  if (drillDimension !== 'none') {
+  // CORREÇÃO: Para dimension 'email', agrupamos por userId, então não devemos filtrar por email != ''
+  // Isso causava lista vazia porque muitos registros têm userId válido mas email vazio
+  // Para outras dimensões, mantemos o filtro de não-vazio
+  if (drillDimension !== 'none' && drillDimension !== 'email') {
     builder.addNotEmptyConstraint(drillDimension)
   }
 
@@ -1142,6 +1145,7 @@ export async function fetchDrilldownData(
     if (drillDimension === 'state' || drillDimension === 'city') {
       // OTIMIZAÇÃO: Usar agregação por userId ao invés de email
       // Isso agrupa corretamente por usuário único e busca o nome via JOIN
+      // CORREÇÃO: Usar mesma estrutura do realtime com aliases explícitos
       columns = [
         { key: 'userId', label: 'ID', type: 'text' },
         { key: 'userName', label: 'Arquiteto', type: 'text' },
@@ -1151,26 +1155,25 @@ export async function fetchDrilldownData(
         { key: 'topProductThumb', label: '', type: 'image' },
         { key: 'topProduct', label: 'Mais Usado', type: 'text' },
       ]
+      const aliasWhere = builder.compileForAlias('spp')
       query = `
-        WITH user_names AS (
+        SELECT 
+          spp.userId,
+          any(spp.email) as email,
+          any(pd.userName) as userName,
+          count(DISTINCT spp.sketchupId) as projects,
+          sum(spp.qty) as products,
+          argMax(spp.productTitle, spp.qty) as topProduct,
+          argMax(spp.thumb, spp.qty) as topProductThumb
+        FROM ${baseTable} spp
+        LEFT JOIN (
           SELECT DISTINCT userId, userName 
           FROM collection.product_download 
           WHERE userName != ''
-        )
-        SELECT 
-          userId,
-          any(email) as email,
-          any(un.userName) as userName,
-          count(DISTINCT sketchupId) as projects,
-          sum(qty) as products,
-          argMax(productTitle, qty) as topProduct,
-          argMax(thumb, qty) as topProductThumb
-        FROM ${baseTable}
-        LEFT JOIN user_names un USING (userId)
-        ${prewhereClause}
-        ${baseWhereClause}
-        AND userId != ''
-        GROUP BY userId
+        ) pd ON spp.userId = pd.userId
+        ${aliasWhere}
+        AND spp.userId != ''
+        GROUP BY spp.userId
         ORDER BY projects DESC
         LIMIT 50
       `
@@ -1189,6 +1192,7 @@ export async function fetchDrilldownData(
         LIMIT 100
       `
     } else if (drillDimension === 'productTitle') {
+      // CORREÇÃO: Usar mesma estrutura do realtime com aliases explícitos
       columns = [
         { key: 'userId', label: 'ID', type: 'text' },
         { key: 'userName', label: 'Arquiteto', type: 'text' },
@@ -1197,29 +1201,29 @@ export async function fetchDrilldownData(
         { key: 'state', label: 'Estado', type: 'text' },
         { key: 'qty', label: 'Qtd', type: 'number' },
       ]
+      const aliasWhere = builder.compileForAlias('spp')
       query = `
-        WITH user_names AS (
+        SELECT 
+          spp.userId,
+          any(spp.email) as email,
+          any(pd.userName) as userName,
+          any(spp.city) as city,
+          any(spp.state) as state,
+          sum(spp.qty) as qty
+        FROM ${baseTable} spp
+        LEFT JOIN (
           SELECT DISTINCT userId, userName 
           FROM collection.product_download 
           WHERE userName != ''
-        )
-        SELECT 
-          userId,
-          any(email) as email,
-          any(un.userName) as userName,
-          any(city) as city,
-          any(state) as state,
-          sum(qty) as qty
-        FROM ${baseTable}
-        LEFT JOIN user_names un USING (userId)
-        ${prewhereClause}
-        ${baseWhereClause}
-        AND userId != ''
-        GROUP BY userId
+        ) pd ON spp.userId = pd.userId
+        ${aliasWhere}
+        AND spp.userId != ''
+        GROUP BY spp.userId
         ORDER BY qty DESC
         LIMIT 100
       `
     } else {
+      // CORREÇÃO: Usar mesma estrutura do realtime com aliases explícitos
       columns = [
         { key: 'userId', label: 'ID', type: 'text' },
         { key: 'userName', label: 'Arquiteto', type: 'text' },
@@ -1227,24 +1231,23 @@ export async function fetchDrilldownData(
         { key: 'productTitle', label: 'Produto', type: 'text' },
         { key: 'qty', label: 'Qtd', type: 'number' },
       ]
+      const aliasWhere = builder.compileForAlias('spp')
       query = `
-        WITH user_names AS (
+        SELECT 
+          spp.userId,
+          spp.email,
+          pd.userName as userName,
+          spp.productTitle,
+          spp.thumb,
+          spp.qty
+        FROM ${baseTable} spp
+        LEFT JOIN (
           SELECT DISTINCT userId, userName 
           FROM collection.product_download 
           WHERE userName != ''
-        )
-        SELECT 
-          userId,
-          email,
-          un.userName as userName,
-          productTitle,
-          thumb,
-          qty
-        FROM ${baseTable}
-        LEFT JOIN user_names un USING (userId)
-        ${prewhereClause}
-        ${baseWhereClause}
-        ORDER BY createdAt DESC
+        ) pd ON spp.userId = pd.userId
+        ${aliasWhere}
+        ORDER BY spp.createdAt DESC
         LIMIT 100
       `
     }
@@ -1276,36 +1279,107 @@ export async function fetchDrilldownData(
       `
     } else if (drillDimension === 'email') {
       // Agrupar por userId e buscar userName via JOIN
+      // Inclui top 5 produtos por usuário para preview visual
       columns = [
         { key: 'userId', label: 'ID', type: 'text' },
         { key: 'userName', label: 'Arquiteto', type: 'text' },
+        { key: 'city', label: 'Cidade', type: 'text' },
+        { key: 'state', label: 'Estado', type: 'text' },
         { key: 'email', label: 'Email', type: 'text' },
-        { key: 'name', label: 'Nome', type: 'text' },  // Para compatibilidade com drill-down
         { key: 'value', label: 'Projetos', type: 'number' },
+        { key: 'topProducts', label: 'Top Produtos', type: 'product_thumbs' },
         { key: 'products', label: 'Produtos', type: 'number' },
       ]
+      // Usar compileForAlias para gerar cláusulas com alias 'spp'
+      const aliasWhere = builder.compileForAlias('spp')
+      
+      // Query principal para usuários
       query = `
-        WITH user_names AS (
+        SELECT 
+          spp.userId,
+          any(spp.email) as email,
+          any(pd.userName) as userName,
+          argMax(spp.city, spp.createdAt) as city,
+          argMax(spp.state, spp.createdAt) as state,
+          count(DISTINCT spp.sketchupId) as value,
+          sum(spp.qty) as products
+        FROM ${baseTable} spp
+        LEFT JOIN (
           SELECT DISTINCT userId, userName 
           FROM collection.product_download 
           WHERE userName != ''
-        )
-        SELECT 
-          userId,
-          any(email) as email,
-          any(un.userName) as userName,
-          coalesce(any(un.userName), any(email)) as name,
-          count(DISTINCT sketchupId) as value,
-          sum(qty) as products
-        FROM ${baseTable}
-        LEFT JOIN user_names un USING (userId)
-        ${prewhereClause}
-        ${baseWhereClause}
-        AND userId != ''
-        GROUP BY userId
+        ) pd ON spp.userId = pd.userId
+        ${aliasWhere}
+        AND spp.userId != ''
+        GROUP BY spp.userId
         ORDER BY value DESC
         LIMIT 100
       `
+      
+      // Executar query principal e depois buscar top produtos
+      if (DEBUG) console.log('Generated Drilldown Query (email):', query)
+      
+      try {
+        const usersData = await executeClickHouseQuery<{ data: any[] }>(query, params)
+        
+        if (usersData.data.length === 0) {
+          return { data: [], title, columns, totalCount: 0 }
+        }
+        
+        // Buscar top 5 produtos para cada usuário
+        const userIds = usersData.data.map((u: any) => u.userId)
+        const topProductsQuery = `
+          SELECT 
+            userId,
+            productTitle,
+            any(thumb) as thumb,
+            sum(qty) as qty
+          FROM ${baseTable}
+          WHERE brand ILIKE {brand:String}
+            AND userId IN {user_ids:Array(String)}
+            AND productTitle != ''
+          GROUP BY userId, productTitle
+          ORDER BY qty DESC
+          LIMIT 5 BY userId
+        `
+        
+        const topProductsData = await executeClickHouseQuery<{ data: any[] }>(topProductsQuery, {
+          brand: brandName,
+          user_ids: userIds
+        })
+        
+        // Agrupar produtos por usuário
+        const productsByUser = new Map<string, { productTitle: string; thumb: string; qty: number }[]>()
+        for (const prod of topProductsData.data) {
+          const uId = prod.userId
+          if (!productsByUser.has(uId)) {
+            productsByUser.set(uId, [])
+          }
+          productsByUser.get(uId)!.push({
+            productTitle: prod.productTitle,
+            thumb: prod.thumb || '',
+            qty: Number(prod.qty) || 0,
+          })
+        }
+        
+        // Combinar dados
+        const processedData = usersData.data.map((row: any) => ({
+          ...row,
+          value: Number(row.value) || 0,
+          products: Number(row.products) || 0,
+          topProducts: productsByUser.get(row.userId) || [],
+        }))
+        
+        return {
+          data: processedData,
+          title,
+          columns,
+          totalCount: processedData.length
+        }
+      } catch (error) {
+        if (DEBUG) console.error('ClickHouse drilldown query failed:', error)
+        return { data: [], title: 'Erro ao carregar dados', columns: [], totalCount: 0 }
+      }
     } else if (drillDimension === 'state' || drillDimension === 'city') {
       columns = [
         { key: 'name', label: dimLabel, type: 'text' },
@@ -1401,16 +1475,31 @@ export interface ArchitectProduct {
   qty: number
 }
 
+// Cache para projetos de arquiteto (evita queries repetidas)
+const architectProjectsCache = new Map<string, { data: ArchitectProject[]; timestamp: number }>()
+const ARCHITECT_CACHE_TTL = 2 * 60 * 1000 // 2 minutos
+
 /**
  * Busca projetos de um arquiteto específico
  * @param identifier - pode ser userId ou email (detectado automaticamente)
+ * 
+ * NOTA: Não filtra por data para mostrar todo o histórico do usuário.
+ * Usa cache de 2 minutos para evitar queries repetidas.
  */
 export async function fetchArchitectProjects(
   brandId: string,
   identifier: string,
-  dateRange?: string
+  _dateRange?: string // Ignorado - busca todo histórico
 ): Promise<ArchitectProject[]> {
-  if (DEBUG) console.log('fetchArchitectProjects called with:', { brandId, identifier, dateRange })
+  // Verificar cache
+  const cacheKey = `${brandId}:${identifier}`
+  const cached = architectProjectsCache.get(cacheKey)
+  if (cached && Date.now() - cached.timestamp < ARCHITECT_CACHE_TTL) {
+    if (DEBUG) console.log('[Cache HIT] ArchitectProjects:', cacheKey)
+    return cached.data
+  }
+
+  if (DEBUG) console.log('fetchArchitectProjects called with:', { brandId, identifier })
 
   const brandName = await resolveBrandName(brandId)
   if (!brandName) return []
@@ -1421,10 +1510,7 @@ export async function fetchArchitectProjects(
   const isEmail = identifier.includes('@')
   const filterField = isEmail ? 'email' : 'userId'
 
-  const builder = createFilterBuilder(brandName, { dateRange })
-  builder.addEqualityFilter(filterField, identifier)
-  const { prewhereClause, whereClause, params } = builder.compile()
-
+  // Query única com todas as agregações
   const query = `
     SELECT 
       sketchupId,
@@ -1436,12 +1522,17 @@ export async function fetchArchitectProjects(
       argMax(productTitle, qty) as topProduct,
       argMax(thumb, qty) as topProductThumb
     FROM ${baseTable}
-    ${prewhereClause}
-    ${whereClause}
+    WHERE brand ILIKE {brand:String}
+      AND ${filterField} = {identifier:String}
     GROUP BY sketchupId
     ORDER BY createdAt DESC
     LIMIT 50
   `
+
+  const params = {
+    brand: brandName,
+    identifier: identifier
+  }
 
   if (DEBUG) console.log('Generated ArchitectProjects Query:', query)
 
@@ -1450,7 +1541,7 @@ export async function fetchArchitectProjects(
 
     if (DEBUG) console.log('ArchitectProjects Result count:', data.data.length)
 
-    return data.data.map((row: any) => ({
+    const result = data.data.map((row: any) => ({
       sketchupId: row.sketchupId,
       sketchupFileName: row.sketchupFileName || 'Projeto sem nome',
       city: row.city || '',
@@ -1460,6 +1551,11 @@ export async function fetchArchitectProjects(
       topProduct: row.topProduct || '',
       topProductThumb: row.topProductThumb || ''
     }))
+
+    // Salvar no cache
+    architectProjectsCache.set(cacheKey, { data: result, timestamp: Date.now() })
+
+    return result
   } catch (error) {
     if (DEBUG) console.error('ClickHouse architect projects query failed:', error)
     return []

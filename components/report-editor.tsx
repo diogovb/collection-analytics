@@ -377,9 +377,9 @@ export function ReportEditor({ report, brandSlug, brandName }: ReportEditorProps
                 </div>
                 <div className="flex items-center gap-2">
                     <Button 
-                        variant="outline" 
+                        variant="ghost"
                         onClick={() => setIsAIAssistantOpen(true)}
-                        className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10"
+                        className="text-muted-foreground hover:!text-primary hover:!bg-primary/10"
                     >
                         <SparklesIcon className="mr-2 h-4 w-4" />
                         Criar com IA
@@ -531,9 +531,9 @@ export function ReportEditor({ report, brandSlug, brandName }: ReportEditorProps
                         {/* Secondary actions */}
                         <div className="flex items-center justify-center gap-3 pt-4 border-t border-border/30">
                             <Button 
+                                variant="ghost"
                                 onClick={() => setIsAIAssistantOpen(true)} 
-                                variant="outline"
-                                className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10"
+                                className="text-muted-foreground hover:!text-primary hover:!bg-primary/10"
                             >
                                 <SparklesIcon className="mr-2 h-4 w-4" />
                                 Perguntar para IA

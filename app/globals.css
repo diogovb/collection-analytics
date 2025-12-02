@@ -495,19 +495,13 @@
   position: relative;
 }
 
-.ai-input-wrapper::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: calc(var(--radius) + 2px);
-  background: linear-gradient(135deg, rgba(255, 196, 0, 0.5), rgba(249, 115, 22, 0.5));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
+.ai-input-wrapper textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.ai-input-wrapper:focus-within::before {
-  opacity: 1;
+.ai-input-wrapper textarea:focus {
+  border-color: rgba(255, 196, 0, 0.6) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.3), 0 0 12px rgba(255, 196, 0, 0.15) !important;
 }
 
 /* Badge Variants */

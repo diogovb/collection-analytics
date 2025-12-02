@@ -390,7 +390,8 @@ export function DrilldownModal({ isOpen, onClose, brandId, context }: DrilldownM
 
     const dateRange = currentContext?.config?.dateRange
 
-    if (columnKey === 'projects') {
+    if (columnKey === 'projects' || columnKey === 'value') {
+      // value é usado para contagem de projetos na lista de arquitetos
       setDetailSheetContext({
         type: 'projects',
         userId,
@@ -399,7 +400,8 @@ export function DrilldownModal({ isOpen, onClose, brandId, context }: DrilldownM
         dateRange,
       })
       setDetailSheetOpen(true)
-    } else if (columnKey === 'products') {
+    } else if (columnKey === 'products' || columnKey === 'topProducts') {
+      // topProducts abre a lista completa de produtos do arquiteto
       setDetailSheetContext({
         type: 'products',
         userId,
@@ -423,7 +425,7 @@ export function DrilldownModal({ isOpen, onClose, brandId, context }: DrilldownM
 
   // Verificar se uma coluna é clicável
   const isClickableColumn = (columnKey: string): boolean => {
-    return ['projects', 'products', 'topProduct', 'topProductThumb'].includes(columnKey)
+    return ['projects', 'products', 'topProduct', 'topProductThumb', 'value', 'topProducts'].includes(columnKey)
   }
 
   // Formatar valor de célula (com suporte a células clicáveis)
@@ -484,6 +486,41 @@ export function DrilldownModal({ isOpen, onClose, brandId, context }: DrilldownM
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} 
           />
         ) : <div className="w-10 h-10 rounded bg-muted/50" />
+      case 'product_thumbs':
+        // Renderizar array de thumbnails de produtos (top 5)
+        const products = Array.isArray(value) ? value : []
+        if (products.length === 0) return <span className="text-muted-foreground">-</span>
+        
+        return (
+          <div className="flex items-center gap-1">
+            {products.slice(0, 5).map((prod: { thumb: string; productTitle: string; qty: number }, idx: number) => (
+              <div 
+                key={idx} 
+                className="relative group/thumb"
+                title={`${prod.productTitle} (${prod.qty})`}
+              >
+                {prod.thumb ? (
+                  <img 
+                    src={prod.thumb} 
+                    alt={prod.productTitle}
+                    className="w-8 h-8 rounded object-cover bg-muted flex-shrink-0 ring-1 ring-border/50 group-hover/thumb:ring-amber-400/50 transition-all"
+                    onError={(e) => { 
+                      const target = e.target as HTMLImageElement
+                      target.style.display = 'none'
+                      target.nextElementSibling?.classList.remove('hidden')
+                    }}
+                  />
+                ) : null}
+                <div className={cn(
+                  "w-8 h-8 rounded bg-muted/50 flex items-center justify-center flex-shrink-0",
+                  prod.thumb && "hidden"
+                )}>
+                  <Package className="w-4 h-4 text-muted-foreground/50" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )
       default:
         // Texto com indicador de clicável (para topProduct)
         if (clickable && columnKey === 'topProduct') {
@@ -639,6 +676,88 @@ export function DrilldownModal({ isOpen, onClose, brandId, context }: DrilldownM
                                 <span className="text-xs text-muted-foreground">{email}</span>
                               )}
                             </div>
+                          </td>
+                        )
+                      }
+                      
+                      // Renderização especial para value (projetos) - clicável
+                      if (col.key === 'value' && col.label === 'Projetos') {
+                        return (
+                          <td 
+                            key={col.key} 
+                            onClick={(e) => handleCellClick(row, col.key, e)}
+                            className="py-3 px-4 text-right"
+                          >
+                            <span className="inline-flex items-center gap-1 group/cell cursor-pointer hover:text-amber-400 transition-colors font-medium tabular-nums">
+                              <span className="underline decoration-dotted underline-offset-2 decoration-amber-400/50">
+                                {new Intl.NumberFormat('pt-BR').format(Number(row[col.key]) || 0)}
+                              </span>
+                              <FolderOpen className="w-3 h-3 opacity-0 group-hover/cell:opacity-100 transition-opacity" />
+                            </span>
+                          </td>
+                        )
+                      }
+                      
+                      // Renderização especial para topProducts - thumbnails + ver todos
+                      if (col.key === 'topProducts') {
+                        const products = Array.isArray(row.topProducts) ? row.topProducts : []
+                        return (
+                          <td 
+                            key={col.key} 
+                            className="py-3 px-4"
+                          >
+                            <div className="flex items-center gap-2">
+                              {/* Thumbnails dos produtos */}
+                              <div className="flex items-center -space-x-1">
+                                {products.slice(0, 5).map((prod: { thumb: string; productTitle: string; qty: number }, idx: number) => (
+                                  <div 
+                                    key={idx} 
+                                    className="relative group/thumb"
+                                    title={`${prod.productTitle} (${prod.qty})`}
+                                  >
+                                    {prod.thumb ? (
+                                      <img 
+                                        src={prod.thumb} 
+                                        alt={prod.productTitle}
+                                        className="w-7 h-7 rounded object-cover bg-muted flex-shrink-0 ring-2 ring-card group-hover/thumb:ring-amber-400/50 transition-all"
+                                        onError={(e) => { 
+                                          (e.target as HTMLImageElement).style.display = 'none'
+                                        }}
+                                      />
+                                    ) : (
+                                      <div className="w-7 h-7 rounded bg-muted/50 flex items-center justify-center flex-shrink-0 ring-2 ring-card">
+                                        <Package className="w-3 h-3 text-muted-foreground/50" />
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                              {/* Botão Ver todos */}
+                              <button 
+                                onClick={(e) => handleCellClick(row, col.key, e)}
+                                className="text-xs text-amber-400/70 hover:text-amber-400 transition-colors whitespace-nowrap"
+                              >
+                                Ver todos
+                              </button>
+                            </div>
+                          </td>
+                        )
+                      }
+                      
+                      // Renderização especial para products (quantidade) - clicável
+                      if (col.key === 'products') {
+                        return (
+                          <td 
+                            key={col.key} 
+                            onClick={(e) => handleCellClick(row, col.key, e)}
+                            className="py-3 px-4 text-right"
+                          >
+                            <span className="inline-flex items-center gap-1 group/cell cursor-pointer hover:text-amber-400 transition-colors font-medium tabular-nums">
+                              <span className="underline decoration-dotted underline-offset-2 decoration-amber-400/50">
+                                {new Intl.NumberFormat('pt-BR').format(Number(row[col.key]) || 0)}
+                              </span>
+                              <ExternalLink className="w-3 h-3 opacity-0 group-hover/cell:opacity-100 transition-opacity" />
+                            </span>
                           </td>
                         )
                       }

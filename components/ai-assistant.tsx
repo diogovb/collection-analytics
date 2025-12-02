@@ -199,7 +199,7 @@ export function AIAssistant({ isOpen, onClose, onApply, onEdit, brandName, brand
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 overflow-y-auto flex-1 pr-2">
+        <div className="space-y-4 overflow-y-auto flex-1 px-1 pt-1">
           {/* Input */}
           <div className="space-y-2">
             <div className="ai-input-wrapper">
@@ -360,66 +360,6 @@ export function AIAssistant({ isOpen, onClose, onApply, onEdit, brandName, brand
                     </div>
                   </div>
                   
-                  {/* SQL Preview (colapsável) com botão de teste */}
-                  <details className="group" open>
-                    <summary className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors">
-                      <Code2 className="w-3 h-3" />
-                      <span>Ver SQL gerado</span>
-                    </summary>
-                    <div className="mt-2 space-y-2">
-                      <pre className="p-2 rounded bg-black/50 text-xs text-green-400 overflow-x-auto max-h-32 whitespace-pre-wrap break-all">
-                        {result.sqlAnalysis.sql}
-                      </pre>
-                      
-                      {/* Botão de teste e resultado */}
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={handleTestSQL}
-                          disabled={sqlTestState === 'testing' || !brandId}
-                          className={cn(
-                            "text-xs",
-                            sqlTestState === 'success' && "border-green-500/50 text-green-400",
-                            sqlTestState === 'error' && "border-red-500/50 text-red-400"
-                          )}
-                        >
-                          {sqlTestState === 'testing' ? (
-                            <>
-                              <Loader2 className="w-3 h-3 mr-1 animate-spin" />
-                              Testando...
-                            </>
-                          ) : sqlTestState === 'success' ? (
-                            <>
-                              <CheckCircle2 className="w-3 h-3 mr-1" />
-                              SQL Válido!
-                            </>
-                          ) : sqlTestState === 'error' ? (
-                            <>
-                              <XCircle className="w-3 h-3 mr-1" />
-                              Erro no SQL
-                            </>
-                          ) : (
-                            <>
-                              <Play className="w-3 h-3 mr-1" />
-                              Testar SQL
-                            </>
-                          )}
-                        </Button>
-                        
-                        {sqlTestState === 'success' && (
-                          <span className="text-xs text-green-400">A consulta executou com sucesso!</span>
-                        )}
-                      </div>
-                      
-                      {/* Mensagem de erro do teste */}
-                      {sqlTestState === 'error' && sqlTestError && (
-                        <div className="p-2 rounded bg-red-500/10 border border-red-500/20 text-xs text-red-400">
-                          {sqlTestError}
-                        </div>
-                      )}
-                    </div>
-                  </details>
                 </div>
               ) : result.analysisType === 'relational' ? (
                 // Layout para análise relacional
