@@ -1027,7 +1027,7 @@ export interface DrilldownContext {
 export interface DrilldownResult {
   data: any[]
   title: string
-  columns: { key: string; label: string; type: 'text' | 'number' | 'image' | 'date' }[]
+  columns: { key: string; label: string; type: 'text' | 'number' | 'image' | 'date' | 'product_thumbs' }[]
   totalCount: number
 }
 
